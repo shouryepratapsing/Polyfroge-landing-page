@@ -1,0 +1,62 @@
+{
+  "policyVersion": 1,
+  "status": "draft",
+  "effectiveDate": "2026-12-19",
+  "plans": {
+    "free": {
+      "watermark": true,
+      "allowedCapabilities": [
+        "website.basic",
+        "webapp.basic",
+        "game.2d",
+        "animation.2d",
+        "video.2d",
+        "ads.2d"
+      ],
+      "deniedCapabilities": [
+        "game.3d",
+        "animation.3d",
+        "model.3d",
+        "render.blender"
+      ],
+      "limits": {
+        "monthlyCredits": null,
+        "maxProjects": null,
+        "maxDurationSeconds": null,
+        "maxExportResolution": null,
+        "maxAssetBytes": null
+      }
+    },
+    "pro": {
+      "watermark": false,
+      "allowedCapabilities": [
+        "website.advanced",
+        "webapp.advanced",
+        "game.2d",
+        "animation.2d",
+        "video.2d",
+        "ads.2d",
+        "game.3d",
+        "animation.3d",
+        "model.3d"
+      ],
+      "limits": null
+    },
+    "studio": {
+      "watermark": false,
+      "allowedCapabilities": [
+        "pro.all",
+        "render.blender",
+        "advanced.collaboration"
+      ],
+      "limits": null
+    }
+  },
+  "enforcement": {
+    "authoritativeLayer": "server",
+    "frontendGatingIsSecurity": false,
+    "checkBeforeJobCreation": true,
+    "reserveCreditsBeforeDispatch": true,
+    "settleAgainstMeasuredUsage": true
+  }
+}
