@@ -132,3 +132,16 @@ A task is done only when:
 - `.github/workflows/pages-preview.yml` is committed. Archive extraction, local HTML reference checks and Node JavaScript syntax checks passed.
 - GitHub Pages creation was rejected by the GitHub Actions integration with `Resource not accessible by integration`. The repository owner must enable Pages under **Settings → Pages → Build and deployment → Source → GitHub Actions**. Artifact upload, deployment and browser smoke tests remain pending.
 - No Azure resources were created; `main` remains untouched.
+
+
+## Product direction update — 19 December 2026
+
+The founder's current product decision is recorded here and supersedes conflicting older scope notes:
+
+- The initial product has five 2D modes: Website, Animation, Ads, Game, and Model/Design.
+- Free plan is 2D-only. 3D capabilities are reserved for paid Pro/Studio tiers and are priced by measured quality/compute usage.
+- Initial model registry: Gemini 3.8 Flash and Gemini 3.5 Flash-Lite (Google API Free-tier quota); GPT-6 Luna, Claude Sonnet 5.5, and DeepSeek Flash (paid provider APIs, enabled only after funding, secrets, plan budget and metering are configured).
+- Do not claim OpenAI, Claude or DeepSeek API use is free. Do not silently route Free users to a paid provider.
+- The latest optional website ZIP is intentionally not being used for this milestone because it adds only one model asset. Keep the current website source and existing repository archive unchanged; do not upload or replace from that ZIP unless the founder changes this decision.
+- The five LLMs are orchestration/code-generation models, not substitutes for website build workers, animation/ad renderers, the Phaser game runtime, the 2D asset pipeline, or paid Blender/3D workers.
+- Update Plan.md, docs/PRODUCT_RULES.md, policy/free-tier-policy.json, and Test.md together whenever this direction changes.
