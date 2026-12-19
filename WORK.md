@@ -44,17 +44,17 @@ This file defines who owns each task, which tool is used, what it may change, an
 - [x] Founder + ChatGPT: verify repository identity, default branch and prep branch.
 - [x] Founder + ChatGPT: create and verify `backup/pre-deploy-2026-12-19` branch snapshot.
 - [x] ChatGPT: record existing site audit and known prototype limitations.
-- [ ] ChatGPT: inspect the existing website ZIP file tree before extraction.
-- [ ] Founder: upload the ZIP in chat if the connected GitHub file API cannot safely inspect/extract it.
+- [x] ChatGPT: inspect the existing website ZIP file tree before extraction.
+- [x] GitHub Actions inspected and safely extracted the original ZIP; a separate upload was not required.
 
 **Gate:** no files are moved until the ZIP contents and destination paths are known.
 
 **Execution evidence — 19 December 2026:** The working branch was verified as `prep/day0-2026-12-19`; `main` remains at `9115c2e0459c3a046b7b330949ff4e801fe81987`. The original `Polyforge-website (2).zip` remains unchanged on both branches (46,070 bytes; blob SHA `af765a7083f1fdebc7af5af19cd22d3b01f436c8`). The connected GitHub reader cannot materialize the binary ZIP, and no copy was found in the Library. ZIP tree inspection and extraction are blocked until the Founder attaches the ZIP.
 
 ### Milestone 1 — Static website baseline
-- [ ] ChatGPT: extract/copy only verified website files to repository root on `prep/day0-2026-12-19`.
-- [ ] ChatGPT: retain the original ZIP in the repository.
-- [ ] ChatGPT: add GitHub Pages workflow with least-privilege permissions.
+- [x] ChatGPT: extract/copy only verified website files to repository root on `prep/day0-2026-12-19`.
+- [x] ChatGPT: retain the original ZIP in the repository.
+- [x] ChatGPT: add GitHub Pages workflow with least-privilege permissions.
 - [ ] GitHub Actions: run workflow and publish only the prep branch preview/site.
 - [ ] ChatGPT + BrowserStack: verify desktop and Android/iOS browser rendering where plan access allows.
 - [ ] Founder: accept visual and functional result.
@@ -122,3 +122,13 @@ A task is done only when:
 - rollback is understood;
 - any required founder approval has been obtained.
 
+
+
+## Execution update — 19 December 2026
+
+- Original archive tree inspected by the GitHub Actions runner. The ZIP contains the static `index.html`, `app.html`, `login.html`, `signup.html`, CSS, JavaScript and logos under `polyforge/`.
+- Root website files were extracted and committed on `prep/day0-2026-12-19` at commit `a31ade4f145f17a3d9cf60c8a7010c76ac239ebd`. The original ZIP remains untouched.
+- The original repository ZIP does not include `assets/cartoon_girl.glb`. The workflow removes the broken model-viewer request and keeps the existing CSS fallback; the GLB hero is therefore not yet restored.
+- `.github/workflows/pages-preview.yml` is committed. Archive extraction, local HTML reference checks and Node JavaScript syntax checks passed.
+- GitHub Pages creation was rejected by the GitHub Actions integration with `Resource not accessible by integration`. The repository owner must enable Pages under **Settings → Pages → Build and deployment → Source → GitHub Actions**. Artifact upload, deployment and browser smoke tests remain pending.
+- No Azure resources were created; `main` remains untouched.
