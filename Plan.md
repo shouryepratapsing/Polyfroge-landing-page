@@ -1,85 +1,126 @@
 # Universal AI Creation Studio — Product & Engineering Plan
 
 **Document:** `Plan.md`  
-**Version:** 0.1 — 14 December 2026  
-**Status:** Product blueprint / proposed architecture  
-**Product vision:** One workspace where a user can turn a prompt into a website, web app, 2D game, 3D game, 2D video, 3D animation, or product advertisement — then edit, render, export, and publish it.
+**Version:** 0.2 — 19 December 2026  
+**Status:** Product direction confirmed; engineering architecture and release gates remain subject to tests  
+**Product vision:** One workspace where a user can describe a creation, have Polyforge generate the source/project, preview it, revise it, export it, and later publish it.
 
-> **Important:** This is a roadmap and connector catalogue, not a claim that every listed provider has already been integrated. Each provider must pass an API, pricing, regional availability, security, reliability, and commercial-licence review before being shown as a verified connector. Some entries are local tools, frameworks, SDKs, asset libraries, or self-hosted services rather than OAuth/API account connectors.
+> **Scope decision:** This version supersedes the earlier first-release studio list and roadmap order. The current MVP is five 2D creation modes. 3D creation is reserved for paid plans. The latest optional website ZIP is intentionally out of scope for this milestone; keep the current repository website source and do not replace it just to add the one new model asset.
 
----
+## 1. Confirmed product definition
 
-## 1. Product definition
+Polyforge has one workspace and five 2D creation modes in its initial release:
 
-### 1.1 Main product
+1. **2D Website Studio** — generate responsive websites and basic web apps; preview, revise, export source, and later deploy.
+2. **2D Animation Studio** — create 2D motion graphics and short animated videos using a scene/timeline project, then render and export.
+3. **2D Ads Studio** — create product and social-media ad creatives in 2D formats, including static and animated placements.
+4. **2D Game Studio** — create playable 2D games with scenes, sprites, controls, levels, browser preview, and source export.
+5. **2D Model / Design Studio** — create 2D visual assets such as sprites, character sheets, icons, illustrations, logos, UI elements, and other design assets; export supported image/vector formats.
 
-Build an AI-powered creation platform with five studios under one account:
+The 2D Model / Design Studio is an asset-design workflow, not a 3D mesh generator. The word “model” must not be used to imply 3D modelling is available in the Free plan.
 
-1. **Web Studio** — websites, web apps, dashboards, SaaS prototypes, APIs, and backend-connected applications.
-2. **2D Game Studio** — 2D games, sprites, levels, physics, UI, sound, playable builds, and browser previews.
-3. **3D Game Studio** — 3D worlds, characters, environments, gameplay, physics, lighting, and exportable builds.
-4. **2D Video Studio** — social videos, explainers, product ads, motion graphics, captions, voice-over, and MP4 rendering.
-5. **3D / Blender Studio** — 3D models, materials, scenes, product animation, camera work, simulations, and Blender rendering.
+### Common workflow
 
-The user experience should be:
+`Describe → AI plan → select mode/model → estimate usage → generate source/assets → validate → preview → edit → render/export`
 
-`Describe idea → AI makes a plan → choose/confirm tools → generate project → preview → edit → test → render/export → publish`.
+- The final product must be a real project or finished output, not just a text plan or mock “success” message.
+- Use manual editing together with AI generation; do not lock users into a single model provider.
+- Keep projects portable and exportable.
+- Show estimated credits and any provider/compute charges before a job starts.
+- Only advertise an integration as available after the end-to-end workflow passes its release gate.
 
-### 1.2 Product principles
+## 2. Plans, models, and entitlement rules
 
-- **AI + manual editing:** The AI creates and edits; users can still open visual editors and change the result themselves.
-- **One workspace:** Shared files, assets, project history, versions, jobs, credits, and connector settings.
-- **Provider choice:** Users may choose a supported provider or bring their own API key (BYOK), where allowed.
-- **Portable projects:** Keep source files and project metadata exportable. Avoid locking a project to one AI provider.
-- **Visible cost:** Show estimated credits, GPU/render time, storage, and third-party usage before expensive jobs.
-- **Approval before risk:** Ask before publishing, deleting, spending significant credits, changing production databases, or using privileged tools.
-- **No fake “free” claims:** Free plan quotas must be based on measured inference, GPU, storage, and bandwidth costs.
+### 2.1 Free plan — 2D only
 
-### 1.3 Free and paid plans
+Free users can access all five 2D modes, subject to configurable usage caps:
 
-**Free plan (proposed):** limited AI credits, limited project count, slower queue, limited storage, preview quality limits, and a visible platform watermark on final exports/published output where technically and legally appropriate.
+- 2D Website
+- 2D Animation
+- 2D Ads
+- 2D Game
+- 2D Model / Design
 
-**Paid plans (proposed):** higher credits and quotas, faster queues, higher render/export limits, more storage, no platform watermark, collaboration, custom domains, and optional commercial workflows subject to provider licences.
+Free-plan rules:
 
-Rules:
+- Free exports carry the Polyforge watermark where applicable.
+- Use limited project/job quotas, throttling, storage caps, and queue priority. Numeric limits remain unset until measured cost and capacity tests pass.
+- The only provider-funded model access assumed to be free at launch is the Google Gemini API free-tier allowance for the two Gemini models listed below. Free quotas are subject to Google's per-project/per-model limits and can change.
+- Google documents that Free-tier Gemini API content may be used to improve its products. The product must disclose this before sending user content; never send secrets or confidential material through this free-tier route without clear user consent.
+- Do not enable paid model calls for unlimited Free users. OpenAI, Claude, and DeepSeek calls require a funded Polyforge provider account, an explicit plan allowance, or user-provided credentials/BYOK.
+- If a provider quota is exhausted, queue/reject the job with a clear message or offer a permitted paid/BYOK route. Do not silently switch to a paid provider.
 
-- Apply the platform watermark in the final export/publish pipeline, not by altering original project source files.
-- Clearly disclose which third-party provider charges are included and which require BYOK.
-- Do not promise unrestricted commercial rights for generated models, music, stock assets, or provider outputs. Display licence/usage terms per asset/provider.
-- Credits should be ledger-based and auditable. Reserve estimated credits before a job; settle actual usage after completion; refund unused reservations on failure.
+### 2.2 Initial five-model catalogue
 
----
+The initial catalogue contains exactly five text/reasoning models across four providers. These models plan tasks, generate/edit code or structured instructions, and call approved internal tools. They are **not** themselves the website host, game engine, video renderer, or Blender renderer.
 
-## 2. Scope and non-goals for the first release
+| Provider | Model / API ID | Planned role | Free-plan treatment |
+|---|---|---|---|
+| Google Gemini | `gemini-3.8-flash` | Primary 2D creation planner and coding/agent model | Free API tier, subject to live quota |
+| Google Gemini | `gemini-3.5-flash-lite` | Lightweight prompts, classification, quick edits, high-volume simple tasks | Free API tier, subject to live quota |
+| OpenAI | `gpt-6-luna` | Alternative code generation, structured output, and review | Paid API; disabled until provider billing/key and plan budget are configured |
+| Anthropic Claude | `claude-sonnet-5-5` | Higher-quality planning, code review, and complex multi-step tasks | Paid API; disabled until provider billing/key and plan budget are configured |
+| DeepSeek | `deepseek-flash` (currently served by DeepSeek V4.1 Flash) | Cost-conscious coding and structured generation | Paid API balance; disabled until provider balance/key and plan budget are configured |
 
-### Must ship in the first public MVP
+**Provider pricing snapshot — 19 December 2026 (USD per 1 million tokens):**
 
-- Account creation, login, profile, workspace, project list, project history.
-- AI prompt interface with task planning and structured project creation.
-- Web Studio for a simple but real website/web app: generate, preview, revise, export source, and deploy.
-- Basic 2D video generation from templates/assets using a deterministic render pipeline (not only AI video generation).
-- Connector marketplace with a small set of working, tested connectors.
-- BYOK for selected model providers, encrypted storage, usage tracking, and disconnect/revoke controls.
-- Credits, job queue, job status, cancellation, error logs, and downloadable outputs.
-- Free-tier watermark in preview/export.
-- Admin controls for providers, quotas, pricing multipliers, feature flags, and abuse handling.
+| Model | Input | Output | Notes |
+|---|---:|---:|---|
+| Gemini 3.8 Flash | Free within Google's Free-tier quota | Free within Google's Free-tier quota | Free-tier limits are per project/model; Google may use Free-tier content to improve products |
+| Gemini 3.5 Flash-Lite | Free within Google's Free-tier quota | Free within Google's Free-tier quota | Free-tier limits are per project/model; Google may use Free-tier content to improve products |
+| GPT-6 Luna | $0.10 | $0.50 | OpenAI standard API pricing snapshot; verify before release |
+| Claude Sonnet 5.5 | $2.00 | $10.00 | Anthropic API pricing snapshot; verify before release |
+| DeepSeek Flash | $0.15 off-peak / $0.30 peak | $0.60 off-peak / $1.20 peak | Peak schedule and pricing may change; check provider billing page |
 
-### Add in later phases
+Pricing is a dated planning reference, not a customer price promise. Refresh provider pricing before activation; account tier, caching, batch processing, additional tools, taxes, currency conversion, and provider changes can alter the effective cost. Do not claim OpenAI, Claude, or DeepSeek API usage is free.
 
-- 2D games, then 3D games.
-- Blender-driven 3D generation and cloud rendering.
-- 3D AI model generation and video-generation providers.
-- Advanced collaborative editing, team workspaces, marketplace publishing, custom MCP connectors, and third-party community connectors.
+**Model routing rules:**
 
-### Do not attempt at the beginning
+- Default Free routing: Gemini 3.5 Flash-Lite for simple/classification tasks; Gemini 3.8 Flash for larger planning and code-generation tasks.
+- Paid model options only appear as selectable/available after an administrator configures the provider secret, billing balance, plan allowance, and budget cap.
+- Never expose provider keys in frontend code, browser storage, prompts, logs, or generated projects.
+- No silent paid fallback. A fallback must be enabled by policy, cost-estimated, and recorded in the usage ledger.
+- Model choice must be separate from the studio mode. The same approved model may help plan more than one mode, while the mode's build/render worker performs the actual output generation.
+- Disable Google Search/Maps grounding on the Free route unless the applicable provider plan and per-request charges are explicitly approved.
 
-- Integrate every provider at once.
-- Run arbitrary user code inside the API server.
-- Promise full native Unity/Unreal editor experiences in a browser on day one.
-- Offer unlimited free GPU rendering.
-- Let an AI agent run unrestricted shell commands or database mutations.
+### 2.3 Paid plans — 3D access and quality-based pricing
 
----
+3D creation is not part of the Free plan. Paid plans may unlock 3D capabilities after their workers, licensing, and cost controls pass the relevant tests.
+
+- **Pro:** paid access to eligible 3D workflows and the configured paid model catalogue, with standard/controlled quality limits.
+- **Studio:** higher 3D/render allowances, advanced quality options, and Blender workflows after compute capacity and pricing are proven.
+- Exact plan prices, included credits, and numerical quotas are intentionally **not set yet**.
+
+3D job price must depend on measured quality and resource use, not an invented flat amount. Define quality presets such as **Draft, Standard, High, and Ultra** only when each preset has a tested profile. Estimate and meter at least:
+
+- AI input/output tokens and any image/3D provider charges.
+- CPU/GPU worker time and render duration.
+- Resolution, frame count, frame rate, scene complexity, and output format.
+- Storage, asset transfer, and bandwidth/egress.
+- Retry/resume work and any external licensed assets.
+
+Before every paid job: show the quality preset and estimated credit range, reserve the estimate, enforce a hard job budget, settle against measured usage, and release/refund unused reservation. If a job exceeds its approved budget, stop or request approval rather than silently charging more.
+
+### 2.4 What the five modes actually use
+
+| Mode | Core implementation path |
+|---|---|
+| 2D Website | AI-generated source + isolated build/test worker + preview + source export |
+| 2D Animation | Timeline/scene JSON + templates/assets + Remotion/FFmpeg render worker |
+| 2D Ads | Ad templates, SVG/HTML/CSS composition, approved images/assets, optional short Remotion/FFmpeg render |
+| 2D Game | Phaser-first browser game templates + sandboxed build/test + playable preview |
+| 2D Model / Design | SVG/Canvas/vector and raster asset pipeline; external image generation only when a provider and licence are approved |
+
+The model APIs do not replace the execution engines. Generated code must be built in an isolated worker; animation/ad outputs must be rendered; games must be run/tested; assets must be validated and carry licence metadata.
+
+### 2.5 Product non-goals for the first release
+
+- Do not integrate every provider in the catalogue.
+- Do not advertise 3D generation, Blender rendering, or paid models as ready before their release gates pass.
+- Do not offer unlimited Free GPU/rendering or uncontrolled paid-provider calls.
+- Do not run arbitrary user code in the API process.
+- Do not promise fully featured Unity/Unreal editor experiences in the browser on day one.
+- Do not invent prices, model availability, usage quotas, or commercial rights.
 
 ## 3. Recommended architecture
 
@@ -881,71 +922,57 @@ The user should be able to see a per-job usage breakdown. Keep internal platform
 
 ## 11. Roadmap and delivery gates
 
-The dates below are sequence-oriented estimates, not promises. Move to the next phase only when the acceptance criteria pass.
+The sequence below supersedes the earlier studio order. Dates are not promises; advance only after the acceptance tests pass.
 
-### Phase 0 — Product and technical validation
+### Phase 0 — Product, model, and cost validation
+Confirm the five-model registry, API access, pricing, free-tier quotas, provider data policies, 2D mode specifications, and a measured per-job cost model.
 
-**Work:** finalize product name/identity, pick one backend framework, validate accounts and test credentials for core services, estimate real costs, define user journeys, review provider licences and terms.
-
-**Deliverables:** product specification, clickable UI prototype, architecture decision records, provider research sheet, initial threat model, cost model.
-
-**Gate:** one complete end-to-end demo is technically feasible without manual hidden steps.
+**Gate:** every enabled model has a verified model ID, authentication route, rate limit, budget cap, and data disclosure. A 2D mode has a testable output definition.
 
 ### Phase 1 — Platform foundation
+Implement real authentication, workspace/project ownership, PostgreSQL schema and migrations, private file storage, secrets vault, audit log, job queue, quota checks, and usage/credit ledger.
 
-**Work:** login, workspace, projects, project files, database schema, storage adapter, credit ledger, job table/queue, audit events, admin configuration, connector registry UI.
+**Gate:** user isolation, safe credential handling, backup/restore, job idempotency, cancellation, and budget enforcement pass.
 
-**Initial integrations:** GitHub App, one PostgreSQL provider, R2/S3-compatible storage, one AI text provider, one payment sandbox.
+### Phase 2 — 2D Website Studio
+Implement prompt → plan → source generation → isolated build → preview → one revision → source export. Add one deployment target only after preview and rollback are safe.
 
-**Gate:** user can sign up, create project, connect GitHub, save a project, see usage, disconnect a connector, and recover from a failed job.
+**Gate:** a clean test account can generate, preview, revise, and export a working site end-to-end.
 
-### Phase 2 — Web Studio MVP
+### Phase 3 — 2D Animation and 2D Ads
+Build a shared timeline/template engine. Add animation scenes, ad formats, permitted assets, preview render, final render, watermark, and download.
 
-**Work:** prompt-to-website/app, controlled templates, preview environment, lint/typecheck/build, code editing, GitHub export, first deployment target.
-
-**Gate:** generated app builds repeatably, preview works, source can be exported, secrets are not embedded in frontend bundles, and deployment can be rolled back.
-
-### Phase 3 — 2D Video Studio MVP
-
-**Work:** storyboard JSON, templates, assets, captions, voice-over integration, Remotion/FFmpeg rendering, preview/final exports, watermark pipeline.
-
-**Gate:** a short video ad can be generated from a prompt, previewed, edited, rendered, downloaded, and billed accurately.
+**Gate:** both modes produce actual valid outputs; asset licences and render costs are recorded; failed jobs do not create duplicate charges.
 
 ### Phase 4 — 2D Game Studio
+Start with Phaser browser templates, input/controls, sprites, levels, restart, tests, preview, and source/build export.
 
-**Work:** Phaser or Godot templates, sprite/assets pipeline, simple game logic generation, browser preview, tests, export.
+**Gate:** a generated game is playable, restartable, and exportable on desktop and mobile browsers.
 
-**Gate:** user can create and play a simple 2D game and export the source/build.
+### Phase 5 — 2D Model / Design Studio
+Add the 2D asset editor/generator for sprites, icons, UI assets, illustrations and other approved design outputs. Keep asset source, licence, file type and export metadata.
 
-### Phase 5 — 3D Game Studio
+**Gate:** assets can be generated/edited, previewed, exported, and reopened without broken references.
 
-**Work:** Three.js scene generation first, then Godot 3D project support, models/materials, camera, lighting, physics, tests, export.
+### Phase 6 — Paid 3D studios
+Add 3D websites/scenes, 3D games, 3D assets/models, animation and Blender workflows only behind paid entitlements. Start with low-cost preview profiles, then add higher-quality render profiles after measuring GPU/CPU cost.
 
-**Gate:** user can preview a simple interactive 3D scene/game and export a working project.
+**Gate:** worker sandbox, quality presets, cost estimate/reservation/settlement, job recovery, watermark rules, and paid-tier entitlement tests pass.
 
-### Phase 6 — Blender / 3D Studio
+### Phase 7 — Paid provider activation and wider generation catalogue
+Enable OpenAI, Claude, and DeepSeek model routes only after the owner adds provider API credentials, funding, limits, secret storage, monitoring, and the plan-level usage budget. Add image/3D/video generation providers separately after licence and cost review.
 
-**Work:** Blender worker image, scene templates, Python automation, asset import, materials, lighting, preview frames, final animation render, render queue and worker scaling.
+**Gate:** no unbudgeted provider request can run; provider disable/revoke and billing reconciliation work.
 
-**Gate:** a 5–10 second 3D product animation can be generated and rendered reliably with measured compute cost, resumable jobs, and final output watermarking.
+### Phase 8 — MCP and advanced connectors
+Add the internal tool gateway first, then MCP client/server, remote MCP allowlist, audit, approval controls, and developer docs.
 
-### Phase 7 — AI video and 3D generation provider marketplace
-
-**Work:** add vetted image-to-3D, text-to-3D, image/video-generation providers; async job handling; provider fallback; BYOK; capability-based routing.
-
-**Gate:** user can select a supported model, see estimated costs, monitor generation, and understand output/asset licence restrictions.
-
-### Phase 8 — MCP and open connector ecosystem
-
-**Work:** internal MCP server, MCP client, approved remote MCP servers, tool registry, user permissions, OAuth, audit screen, connector SDK, developer documentation.
-
-**Gate:** external MCP tools cannot bypass workspace permissions, secrets are never exposed, and risky actions require explicit approval.
+**Gate:** tenant scoping, tool schemas, SSRF protections, secret redaction, approval, timeout, and revoke tests pass.
 
 ### Phase 9 — Public launch and scale
+Finish pricing, subscriptions, support, privacy/terms, monitoring, abuse prevention, backups, restore drills, incident response, load tests, and a gradual rollout.
 
-**Work:** subscriptions, public pricing, support process, monitoring, abuse prevention, quotas, billing reconciliation, backups/restore drills, disaster recovery, status page, terms/privacy/licence documentation.
-
-**Gate:** load test passed, backup restore proven, critical incident runbook ready, payment webhooks reconciled, and support can investigate failed jobs without accessing user secrets.
+**Gate:** the released scope has no open P0/P1 issues; the first user cohort can be supported at measured cost.
 
 ---
 
@@ -1162,21 +1189,21 @@ These links are starting references. Re-check the current versions, terms, prici
 
 ## 17. First implementation order (do this, not everything at once)
 
-1. Create the repository and write architecture decisions for frontend, API, database, storage, and worker runtime.
-2. Implement auth, workspace, project, file storage, database migrations, audit log, and credit ledger.
-3. Build connector registry and GitHub App integration with minimal permissions.
-4. Add one PostgreSQL connection path and one object-storage path; test disconnect and secret revocation.
-5. Build AI orchestrator with one text model provider and typed internal tools.
-6. Build Web Studio end-to-end, including preview, tests, GitHub export, and one deployment target.
-7. Build 2D Video Studio with Remotion/FFmpeg, preview rendering, final rendering, and watermark pipeline.
-8. Add game workflows, then Blender worker and 3D rendering.
-9. Add provider marketplace breadth only after each adapter passes the connector Definition of Done.
-10. Add MCP client/server after the internal tool gateway and approval/security system are proven.
+1. Keep the current website source on the prep branch; do not replace it with the optional ZIP for the missing single model asset.
+2. Complete static site deployment and mobile/desktop checks.
+3. Lock authentication, database, storage, and backend architecture decisions; create no paid cloud resource without founder approval.
+4. Implement secure auth, workspace, projects, storage, jobs, audit, quotas, and credit accounting.
+5. Configure Gemini 3.8 Flash and Gemini 3.5 Flash-Lite under Free-tier quota and document Google's Free-tier data policy.
+6. Build 2D Website Studio end-to-end.
+7. Build shared 2D Animation + Ads timeline/render pipeline.
+8. Build 2D Game Studio with Phaser.
+9. Build 2D Model / Design Studio.
+10. Add paid API models (GPT-6 Luna, Claude Sonnet 5.5, DeepSeek Flash) only after API funding, secret storage, user-plan budgets, and metering are configured.
+11. Add paid 3D workflows and quality-based compute pricing only after worker and cost tests pass.
+12. Add MCP and the broader connector catalogue after the tool gateway is secure.
 
-**Golden rule:** one repository change at a time; test it before moving to the next milestone. Keep staging separate from production. Do not connect production credentials until the staging integration passes.
-
----
-
+**Golden rule:** one bounded repository change, one test/evidence result, then the next change. Never interpret a catalogue entry as an implemented integration.
+ 
 ## 18. Open decisions to resolve before coding
 
 - Final product name and domain.
