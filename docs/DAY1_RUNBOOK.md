@@ -15,9 +15,10 @@
 6. Test hero rotation and touch drag on Android; check desktop, mobile and reduced-motion behaviour.
 
 ## Gate 2 — truthful public copy
-- Explain that Free creation is 2D-only.
-- Mark 2D Game and 2D Animation as Free (limited).
-- State that 3D games, 3D animation, 3D models and Blender rendering are not Free features.
+- Explain that Free creation is limited to five 2D modes: Website, Animation, Ads, Game, and Model/Design.
+- State that all 3D capabilities are paid-plan features only; keep 3D games, 3D animation, 3D models and Blender rendering disabled for Free users.
+- Show only Gemini 3.8 Flash and Gemini 3.5 Flash-Lite as Free-tier model routes; paid OpenAI, Claude and DeepSeek routes stay locked until funding, secrets and plan budgets are configured.
+- Disclose Google's Free-tier content-use policy before sending user prompts/files to Gemini.
 - Do not show final prices or exact usage quotas until cost estimates are complete.
 - Mark untested connectors as Coming soon, not Connected.
 
@@ -40,3 +41,12 @@
 - Free-tier copy matches the 2D-only rule.
 - Demo auth is not presented as production login.
 - Remaining blockers are documented with test evidence.
+
+
+## Product decision update — 19 December 2026
+
+- The five Free modes are 2D Website, 2D Animation, 2D Ads, 2D Game, and 2D Model/Design.
+- All 3D creation and Blender cloud rendering are reserved for paid plans, with quality-based pricing only after measured compute costs.
+- The five-model catalogue is Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, GPT-6 Luna, Claude Sonnet 5.5, and DeepSeek Flash. Only the two Gemini models are planned for Google's limited Free-tier quota. The other three are paid API routes and must not be treated as free.
+- The newest optional ZIP is deliberately not being used in this milestone; it only adds one model asset. Keep the current website source and repository archive unchanged.
+- The current landing-page wording and selector data still need a separate truthful UI-alignment pass before public launch.
