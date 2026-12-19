@@ -239,10 +239,8 @@ jobs:
         with:
           ref: ${{ needs.prepare-site.outputs.site_commit }}
 
-      - name: Configure GitHub Pages
+      - name: Read existing GitHub Pages configuration
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Stage only public website files
         shell: bash
