@@ -5,25 +5,9 @@ on:
     branches:
       - prep/day0-2026-12-19
     paths:
-      - "polyforge-pages-ready.zip"
-      - "index.html"
-      - "app.html"
-      - "login.html"
-      - "signup.html"
-      - ".nojekyll"
-      - "assets/**"
-      - "css/**"
-      - "js/**"
-      - "images/**"
-      - "fonts/**"
-      - "models/**"
-      - "media/**"
-      - "vendor/**"
-      - "robots.txt"
-      - "sitemap.xml"
-      - "manifest.json"
-      - "site.webmanifest"
+      - ".upload/trigger.txt"
   workflow_dispatch:
+
 
 permissions: {}
 
@@ -53,11 +37,32 @@ jobs:
           import re
           import stat
           import zipfile
+          import base64
+          import shutil
 
           repo = Path.cwd()
           archive = repo / "polyforge-pages-ready.zip"
           if not archive.is_file():
-              raise SystemExit("FAIL: original website ZIP is missing")
+              part_dir = repo / ".upload" / "parts"
+              parts = sorted(part_dir.glob("part-*.b64")) if part_dir.exists() else []
+              if not parts:
+                  raise SystemExit("FAIL: no uploaded ZIP chunks found")
+              encoded = "".join(p.read_text(encoding="ascii").strip() for p in parts)
+              try:
+                  archive.write_bytes(base64.b64decode(encoded, validate=True))
+              except Exception as exc:
+                  raise SystemExit(f"FAIL: base64 ZIP assembly failed: {exc}")
+              print(f"PASS: reassembled ZIP from {len(parts)} uploaded chunks ({archive.stat().st_size} bytes).")
+
+          # Replace all old public website files so this build exactly matches the new archive.
+          for name in ("index.html", "app.html", "login.html", "signup.html", "assets", "css", "js",
+                       "images", "fonts", "models", "media", "vendor", "robots.txt", "sitemap.xml",
+                       "manifest.json", "site.webmanifest"):
+              target = repo / name
+              if target.is_symlink() or target.is_file():
+                  target.unlink()
+              elif target.is_dir():
+                  shutil.rmtree(target)
 
           required = (
               "index.html",
@@ -66,9 +71,7 @@ jobs:
               "assets/favicon.svg",
           )
 
-          # Extract only once so later edits to the root website are preserved.
-          # Always unpack the newly supplied package; its website replaces the prior root build.
-          (repo / "index.html").unlink(missing_ok=True)
+          # The public website tree was cleared above; always extract the supplied ZIP.
           if (repo / "index.html").exists():
               missing = [p for p in required if not (repo / p).is_file()]
               if missing:
@@ -213,6 +216,7 @@ jobs:
           for path in app.html login.html signup.html css js assets images fonts models media vendor robots.txt sitemap.xml manifest.json site.webmanifest; do
             if [ -e "$path" ]; then git add -- "$path"; fi
           done
+          if [ -d .upload/parts ]; then git rm -r -- .upload/parts; fi
           if ! git diff --cached --quiet; then
             git commit -m "Extract Polyforge website to repository root"
             git push origin HEAD:prep/day0-2026-12-19
