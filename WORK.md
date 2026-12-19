@@ -49,6 +49,8 @@ This file defines who owns each task, which tool is used, what it may change, an
 
 **Gate:** no files are moved until the ZIP contents and destination paths are known.
 
+**Execution evidence — 19 December 2026:** The working branch was verified as `prep/day0-2026-12-19`; `main` remains at `9115c2e0459c3a046b7b330949ff4e801fe81987`. The original `Polyforge-website (2).zip` remains unchanged on both branches (46,070 bytes; blob SHA `af765a7083f1fdebc7af5af19cd22d3b01f436c8`). The connected GitHub reader cannot materialize the binary ZIP, and no copy was found in the Library. ZIP tree inspection and extraction are blocked until the Founder attaches the ZIP.
+
 ### Milestone 1 — Static website baseline
 - [ ] ChatGPT: extract/copy only verified website files to repository root on `prep/day0-2026-12-19`.
 - [ ] ChatGPT: retain the original ZIP in the repository.
