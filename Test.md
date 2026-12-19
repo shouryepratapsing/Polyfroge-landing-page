@@ -1084,3 +1084,49 @@ Use the existing test-run and bug-report templates above. Mark a test PASS only 
 - The original ZIP has no `assets/cartoon_girl.glb`. The missing model-viewer request was removed so the existing CSS fallback remains visible rather than generating a broken asset request. The 3D character preview is not restored.
 - Playwright desktop/mobile smoke tests are defined in the workflow but have not run because deployment has not succeeded. BrowserStack entitlement also remains unverified, so no BrowserStack minutes were consumed.
 - Root static files were committed at `a31ade4f145f17a3d9cf60c8a7010c76ac239ebd`; the source ZIP was not changed.
+
+
+---
+
+## Product scope and model-policy update — 19 December 2026
+
+This section supersedes older first-release scope wording where it conflicts with the current five-mode 2D MVP and paid-only 3D policy.
+
+### Five 2D mode acceptance gates
+
+- [ ] MODE-2D-WEB-001 — Generate a real website from a prompt, build it in an isolated worker, preview it, revise it, and export source.
+- [ ] MODE-2D-ANIM-001 — Generate a timeline/scene project, render a valid 2D animation preview and final output, and download it.
+- [ ] MODE-2D-ADS-001 — Generate a valid static or animated 2D ad creative in the selected aspect ratio and export it.
+- [ ] MODE-2D-GAME-001 — Generate a Phaser-based 2D game, run smoke tests, play it in browser preview, restart it, and export source/build.
+- [ ] MODE-2D-DESIGN-001 — Generate/edit a 2D design asset (for example sprite, icon, character sheet, illustration or UI asset), validate its dimensions/format, and export it.
+
+A mode is not Available until its own end-to-end test passes. Other modes may remain Preview/Coming soon while an early Web Studio beta is launched.
+
+### Five-model registry and provider billing tests
+
+- [ ] MODEL-001 — Registry contains exactly the initial five model IDs: gemini-3.8-flash, gemini-3.5-flash-lite, gpt-6-luna, claude-sonnet-5-5, and deepseek-flash.
+- [ ] MODEL-002 — Gemini Free-tier requests respect live per-project/per-model quotas and handle 429/rate-limit responses without loops.
+- [ ] MODEL-003 — User sees the Google Free-tier data-use notice and gives consent before user content is sent to the Gemini Free-tier API.
+- [ ] MODEL-004 — OpenAI, Claude, and DeepSeek routes remain unavailable until provider credentials, billing balance, plan entitlement and job budget are configured.
+- [ ] MODEL-005 — No paid provider fallback occurs silently when a Gemini quota is exhausted.
+- [ ] MODEL-006 — Provider keys are server-side only; never returned to browser, model context, job logs or generated source.
+- [ ] MODEL-007 — Usage logs record provider, exact model ID/version, input/output tokens, cost, project/job, plan, and any fallback/denial reason.
+- [ ] MODEL-008 — Provider price snapshot is refreshed before activation; displayed customer credit price is based on actual provider and infrastructure costs.
+
+### Paid 3D entitlement and quality-cost tests
+
+- [ ] PLAN-3D-001 — Free users are denied all 3D capabilities by server-side authorization even when they modify frontend requests.
+- [ ] PLAN-3D-002 — Pro/Studio 3D access works only for the enabled and tested capabilities in that plan.
+- [ ] PLAN-3D-003 — Quality presets (Draft/Standard/High/Ultra) map to measured worker profiles; a preset is hidden until benchmarked.
+- [ ] PLAN-3D-004 — Estimate is shown and credits are reserved before a paid render starts.
+- [ ] PLAN-3D-005 — Actual provider tokens, CPU/GPU time, render duration, frames, resolution, storage and egress are reconciled after completion.
+- [ ] PLAN-3D-006 — Hard budget stops or requests approval before over-budget work continues.
+- [ ] PLAN-3D-007 — Unused reservations are released; failed/cancelled jobs do not create duplicate charges.
+- [ ] PLAN-3D-008 — Free watermark and paid watermark entitlements are applied by the server/export pipeline.
+
+### Pricing and launch qualification
+
+- [ ] No numeric Free quota, Pro/Studio price, or 3D quality price is advertised until measured and approved.
+- [ ] A provider's public free tier is not described as unlimited, guaranteed capacity, or Polyforge-owned infrastructure.
+- [ ] Render/model costs, provider data policy, and third-party asset licences are disclosed before the relevant workflow is enabled.
+- [ ] The five 2D modes are released incrementally; only modes with completed acceptance evidence receive an Available label.
