@@ -9,8 +9,8 @@
     { id: "ai", label: "AI services" }
   ];
 
-  /* To use an official logo, replace the SVG file named in `logo`
-     (keep the same file name) - nothing else needs to change. */
+  /* Brand marks are stored in assets/logos. Google AI Studio uses Google's
+     own hosted favicon so the exact product mark is shown. */
   window.PF_CONNECTORS = [
     { n: 1, id: "blender", name: "Blender", cat: "creative", use: "3D modeling, animation and ad renders", logo: "assets/logos/blender.svg" },
     { n: 2, id: "godot", name: "Godot", cat: "creative", use: "Interactive 3D scenes and games", logo: "assets/logos/godot.svg" },
@@ -25,7 +25,7 @@
     { n: 11, id: "neon", name: "Neon PostgreSQL", cat: "data", use: "Database", logo: "assets/logos/neon.svg" },
     { n: 12, id: "supabase", name: "Supabase", cat: "data", use: "Auth, database, storage", logo: "assets/logos/supabase.svg" },
     { n: 13, id: "openai", name: "OpenAI", cat: "ai", use: "AI assistant and generation APIs", logo: "assets/logos/openai.svg" },
-    { n: 14, id: "googleaistudio", name: "Google AI Studio", cat: "ai", use: "Gemini AI", logo: "assets/logos/googleaistudio.svg" },
+    { n: 14, id: "googleaistudio", name: "Google AI Studio", cat: "ai", use: "Gemini AI", logo: "https://www.gstatic.com/aistudio/ai_studio_favicon_2_32x32.svg" },
     { n: 15, id: "replicate", name: "Replicate", cat: "ai", use: "Hosted AI models", logo: "assets/logos/replicate.svg" }
   ];
 
