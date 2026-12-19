@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="app-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio - Polyforge</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2e25">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="app-top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Polyforge home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A2E25"/><g fill="none" stroke="#C8F43A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6.5 L24.5 11.25 V20.75 L16 25.5 L7.5 20.75 V11.25 Z"/><path d="M7.5 11.25 L16 16 L24.5 11.25 M16 16 V25.5"/></g></svg>
+        Polyforge
+      </a>
+      <div class="user">
+        <span class="who" id="who"></span>
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <button class="btn btn-ghost" type="button" id="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="wrap">
+      <h1 id="hello">What are we building?</h1>
+      <p class="sub">Describe a project, pick a type and hit Build.</p>
+
+      <form class="composer" id="composer" novalidate>
+        <div class="beam">
+          <div class="chat">
+            <label class="sr-only" for="prompt">Describe what you want to build</label>
+            <textarea id="prompt" name="prompt" rows="3" placeholder="Build anything..."></textarea>
+            <div class="chat-row">
+              <span class="sel"><select name="mode" aria-label="Project type"></select></span>
+              <span class="sel"><select name="engine" aria-label="Engine"></select></span>
+              <button class="send" type="submit" aria-label="Build">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.6667V3.33333M12.6667 8L8 3.33333L3.33333 8" stroke="#8B8B8B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="sec-head"><h2>Your projects</h2><span id="projCount"></span></div>
+      <div class="projects" id="projects"></div>
+
+      <div class="sec-head"><h2>Connectors</h2><span id="connCount"></span></div>
+      <div class="cards" id="cards"></div>
+      <p class="note">Toggles are saved in this browser. Wire each connector to your own API keys on your backend.</p>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/composer.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polyforge - Build 3D websites, Blender animations and 3D ads</title>
+  <meta name="description" content="Describe it and Polyforge builds it: 3D websites, simple websites, Blender animations, 3D models and ads. Connects to Supabase, Neon, Prisma, OpenAI and more.">
+  <meta name="theme-color" content="#0a2e25">
+  <meta property="og:title" content="Polyforge - Build 3D worlds, websites and ads">
+  <meta property="og:description" content="3D websites, Blender animation, 3D models and ads from a single prompt.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Polyforge home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A2E25"/><g fill="none" stroke="#C8F43A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6.5 L24.5 11.25 V20.75 L16 25.5 L7.5 20.75 V11.25 Z"/><path d="M7.5 11.25 L16 16 L24.5 11.25 M16 16 V25.5"/></g></svg>
+      Polyforge
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#build">What you can build</a>
+      <a href="#connectors">Connectors</a>
+      <a href="#desktop">Desktop app</a>
+      <a href="#faq">FAQ</a>
+      <a class="only-mobile" href="login.html" data-auth="login">Log in</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost hide-sm" href="login.html" data-auth="login">Log in</a>
+      <a class="btn btn-cta" href="signup.html" data-auth="signup">Start free</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">AI studio for 3D and web</p>
+        <h1>Build 3D worlds, websites and ads. <em>Just describe them.</em></h1>
+        <p class="lede">Polyforge turns a sentence into a 3D website, a Blender animation, a model or a product ad, and plugs into Supabase, Neon, Prisma, OpenAI and more.</p>
+
+        <form class="composer" id="composer" novalidate>
+          <div class="beam">
+            <div class="chat">
+              <label class="sr-only" for="prompt">Describe what you want to build</label>
+              <textarea id="prompt" name="prompt" rows="3" placeholder="Build anything..."></textarea>
+              <div class="chat-row">
+                <span class="sel"><select name="mode" aria-label="Project type"></select></span>
+                <span class="sel"><select name="engine" aria-label="Engine"></select></span>
+                <button class="send" type="submit" aria-label="Build">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.6667V3.33333M12.6667 8L8 3.33333L3.33333 8" stroke="#8B8B8B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+        <p class="micro">Web studio plus a desktop app for Blender and Godot workflows.</p>
+      </div>
+
+      <div class="stage" aria-label="Decorative 3D preview fallback.">
+        <div class="fallback" aria-hidden="true"></div>
+        <div class="floor" aria-hidden="true"></div>
+        <canvas id="heroCanvas" role="img" aria-label="Rotating 3D shape"></canvas>
+        <span class="badge b1" aria-hidden="true">GLB export</span>
+        <span class="badge b2" aria-hidden="true">Blender render</span>
+        <span class="badge b3" aria-hidden="true">Godot scene</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING CONNECTORS -->
+  <section class="stack" id="stack">
+    <div class="wrap center reveal">
+      <p class="eyebrow light">Your app stack, connected</p>
+      <h2>Connect the tools you already use.</h2>
+      <p class="sub">Blender, Godot, Prisma, Supabase, Neon, OpenAI and more. Connect once and build everywhere, with no glue code to write or maintain.</p>
+    </div>
+    <div class="lanes" id="lanes" aria-label="Supported connectors"></div>
+    <div class="center-cta"><a class="btn btn-lime btn-lg" href="#connectors"><span>See all <b id="connCount">15</b> connectors</span></a></div>
+  </section>
+
+  <!-- WHAT YOU CAN BUILD -->
+  <section id="build">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">What you can build</p>
+        <h2>One studio for web, 3D and motion.</h2>
+        <p class="sub">Pick a category, drag the shape, and see how Polyforge approaches each kind of project.</p>
+      </div>
+      <div class="build-grid reveal">
+        <div>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Project types"></div>
+          <div class="tab-panel" id="tabPanel" role="tabpanel">
+            <h3 id="tabTitle"></h3>
+            <p id="tabText"></p>
+            <ul class="points" id="tabPoints"></ul>
+            <button class="btn btn-dark" type="button" id="tabTry">Try this prompt
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="fallback" aria-hidden="true"></div>
+          <canvas id="buildCanvas" role="img" aria-label="Interactive 3D preview"></canvas>
+          <span class="hint">Live preview - drag to rotate</span>
+        </div>
+      </div>
+      <h3 class="eyebrow flow-title" style="display:block">How it works</h3>
+      <ol class="flow reveal">
+        <li><span class="n">01</span><h3>Describe it</h3><p>Write what you want in plain language. Add brand colours, references and sizes.</p></li>
+        <li><span class="n">02</span><h3>Generate and refine</h3><p>Polyforge builds the scene with Three.js, Blender or Godot. Tweak it by chatting.</p></li>
+        <li><span class="n">03</span><h3>Publish or export</h3><p>Ship a website, download MP4, GLB or a Godot project, and save to your database.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONNECTORS GRID -->
+  <section id="connectors">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Connectors</p>
+        <h2>Everything plugs in.</h2>
+        <p class="sub">Databases, auth, storage, AI models, design and code tools, all in one place.</p>
+      </div>
+      <div class="reveal" id="connList"></div>
+    </div>
+  </section>
+
+  <!-- DESKTOP APP -->
+  <section id="desktop" style="padding-top: 24px">
+    <div class="wrap">
+      <div class="desk reveal">
+        <div>
+          <p class="eyebrow light">Desktop software</p>
+          <h2>Software for your computer, with one login.</h2>
+          <p class="sub">Run Blender and Godot pipelines on your own machine, keep project files on disk, and sync to the cloud with the same account you use on the web.</p>
+          <p class="os-list">Windows &middot; macOS &middot; Linux</p>
+          <a class="btn btn-lime" href="signup.html">Get early access</a>
+        </div>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><b>Polyforge Desktop - sneaker-ad.pf</b></div>
+          <div class="win-body">
+            <div class="win-side"><span></span><span></span><span></span><span></span></div>
+            <div class="win-main">
+              <div class="viewport"><div class="persp"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+              <div class="timeline"><span style="--w:90%"></span><span style="--w:64%"></span><span style="--w:78%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>What can I build with Polyforge?</summary><p>3D websites, simple websites, Blender animations, 3D models, 3D product ads and Godot game prototypes, all from a text prompt.</p></details>
+        <details><summary>Do I need Blender or Godot installed?</summary><p>Not for the web studio. The desktop app can use your local Blender and Godot installs so projects stay on your machine.</p></details>
+        <details><summary>Which databases and AI services are supported?</summary><p>Neon PostgreSQL, Supabase (auth, database, storage) and Prisma for data, plus OpenAI, Google AI Studio (Gemini) and Replicate for AI.</p></details>
+        <details><summary>Can I export my work?</summary><p>Yes. Download website code, MP4 or GIF renders, GLB, FBX or OBJ models, and Godot projects.</p></details>
+        <details><summary>How do I log in?</summary><p>Use your email, or continue with GitHub or Google. The same account works on the web and in the desktop app.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Start building in 3D today.</h2>
+        <a class="btn btn-lime btn-lg" href="signup.html">Start free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">Polyforge</a>
+        <p class="small">AI studio for 3D websites, animation, models and ads.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#build">What you can build</a></li><li><a href="#desktop">Desktop app</a></li></ul></div>
+      <div><h4>Connectors</h4><ul><li><a href="#connectors">Blender and Godot</a></li><li><a href="#connectors">Supabase and Neon</a></li><li><a href="#connectors">OpenAI and Gemini</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="login.html">Log in</a></li><li><a href="signup.html">Sign up</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Polyforge. All product names and logos are trademarks of their respective owners.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/composer.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/webgl3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

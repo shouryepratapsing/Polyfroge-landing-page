@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - Polyforge</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2e25">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main class="auth">
+    <section class="auth-main">
+      <a class="brand" href="index.html" aria-label="Polyforge home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A2E25"/><g fill="none" stroke="#C8F43A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6.5 L24.5 11.25 V20.75 L16 25.5 L7.5 20.75 V11.25 Z"/><path d="M7.5 11.25 L16 16 L24.5 11.25 M16 16 V25.5"/></g></svg>
+        Polyforge
+      </a>
+      <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="lead">Start building 3D websites, animations and ads.</p>
+        <div class="oauth">
+          <button class="btn btn-outline btn-block" type="button" data-provider="github">Continue with GitHub</button>
+          <button class="btn btn-outline btn-block" type="button" data-provider="google">Continue with Google</button>
+        </div>
+        <div class="or"><span>or use your email</span></div>
+        <form id="authForm" data-mode="signup" novalidate>
+          <label>Name
+            <input type="text" name="name" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+          </label>
+          <p class="form-msg" id="formMsg" role="alert" aria-live="polite"></p>
+          <button class="btn btn-dark btn-block btn-lg" type="submit">Create account</button>
+        </form>
+        <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+        <p class="draft-hint" id="draftHint" hidden>Your prompt is saved. It will be waiting for you after you continue.</p>
+        <p class="demo-note" id="demoNote" hidden>Demo mode: accounts are stored in this browser only. Add your Supabase keys in <code>js/config.js</code> to enable real accounts and social login.</p>
+      </div>
+    </section>
+    <aside class="auth-side" aria-hidden="true">
+      <div class="stage">
+        <div class="fallback"></div>
+        <div class="floor"></div>
+        <canvas id="authCanvas"></canvas>
+      </div>
+      <h2>Describe it. Polyforge builds it.</h2>
+      <p>3D websites, Blender animations, models and ads, connected to your database and AI tools.</p>
+    </aside>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/composer.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/webgl3d.js"></script>
+  <script>
+    (function () {
+      var c = document.getElementById("authCanvas");
+      if (!c || !window.PFStage) return;
+      var st = window.PFStage.create(c, { shape: "roundedBox", palette: "mint" });
+      c.closest(".stage").classList.add(st ? "ready" : "no-webgl");
+    })();
+  </script>
+</body>
+</html>
