@@ -47,8 +47,4 @@ jobs:
             "resources": []
           }
           JSON
-          az deployment group validate \\
-            --resource-group polyforge-rg \\
-            --name "polyforge-rbac-check-${GITHUB_RUN_ID}" \\
-            --template-file "$template" \\
-            --output table
+          az deployment group validate --resource-group polyforge-rg --name "polyforge-rbac-check-${GITHUB_RUN_ID}" --template-file "$template" --output table
