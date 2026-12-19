@@ -1038,8 +1038,8 @@ This is the order to follow from an empty repository. Mark items only when imple
 
 ### Current environment and tool checks
 
-- [ ] `GH-001` — Confirm the working branch is `prep/day0-2026-12-19`; verify `main` remains unchanged.
-- [ ] `GH-002` — Preserve the original website ZIP and record its blob/commit identity before extracting or moving files.
+- [x] `GH-001` — Confirm the working branch is `prep/day0-2026-12-19`; verify `main` remains unchanged.
+- [x] `GH-002` — Preserve the original website ZIP and record its blob/commit identity before extracting or moving files.
 - [ ] `GH-003` — Verify Pages workflow YAML, permissions, artifact upload and deployment result.
 - [ ] `GH-004` — Verify published URL returns the expected page and all static assets load.
 - [ ] `AZ-001` — Verify GitHub OIDC read/validation workflow; do not create Azure resources during this check.
@@ -1067,3 +1067,9 @@ This is the order to follow from an empty repository. Mark items only when imple
 
 Use the existing test-run and bug-report templates above. Mark a test PASS only after execution and evidence capture. BrowserStack entitlement, MongoDB credit, Azure resources and production readiness must never be inferred from connector availability alone.
 
+
+
+**Execution evidence — 19 December 2026**
+- `GH-001` PASS: confirmed current prep ref and unchanged main head.
+- `GH-002` PASS: original ZIP identity recorded as 46,070 bytes, blob SHA `af765a7083f1fdebc7af5af19cd22d3b01f436c8`; the same blob is present on main and prep. No archive modification or extraction has occurred.
+- ZIP tree inspection is BLOCKED: the connected GitHub file reader rejects binary materialization, and the Library has no copy. Attach the original ZIP before marking extraction, Pages workflow, CI/deployment, or browser checks complete.
