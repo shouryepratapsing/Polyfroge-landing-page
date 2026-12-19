@@ -4,6 +4,26 @@ on:
   push:
     branches:
       - prep/day0-2026-12-19
+    paths:
+      - ".github/workflows/pages-preview.yml"
+      - "Polyforge-website (2).zip"
+      - "index.html"
+      - "app.html"
+      - "login.html"
+      - "signup.html"
+      - ".nojekyll"
+      - "assets/**"
+      - "css/**"
+      - "js/**"
+      - "images/**"
+      - "fonts/**"
+      - "models/**"
+      - "media/**"
+      - "vendor/**"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "manifest.json"
+      - "site.webmanifest"
   workflow_dispatch:
 
 permissions: {}
