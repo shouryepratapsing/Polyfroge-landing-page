@@ -33,3 +33,22 @@ jobs:
           set -euo pipefail
           az account show --query "{subscription:name, subscriptionId:id, tenantId:tenantId}" --output table
           az group show --name polyforge-rg --query "{name:name, location:location, provisioningState:properties.provisioningState}" --output table
+
+      - name: Verify Contributor deployment-validation permission (no resources created)
+        shell: bash
+        run: |
+          set -euo pipefail
+          template="$(mktemp)"
+          trap 'rm -f "$template"' EXIT
+          cat > "$template" <<'JSON'
+          {
+            "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+            "contentVersion": "1.0.0.0",
+            "resources": []
+          }
+          JSON
+          az deployment group validate \\
+            --resource-group polyforge-rg \\
+            --name "polyforge-rbac-check-${GITHUB_RUN_ID}" \\
+            --template-file "$template" \\
+            --output table
