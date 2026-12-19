@@ -5,8 +5,7 @@ on:
     branches:
       - prep/day0-2026-12-19
     paths:
-      - ".github/workflows/pages-preview.yml"
-      - "Polyforge-website (2).zip"
+      - "polyforge-pages-ready.zip"
       - "index.html"
       - "app.html"
       - "login.html"
@@ -56,7 +55,7 @@ jobs:
           import zipfile
 
           repo = Path.cwd()
-          archive = repo / "Polyforge-website (2).zip"
+          archive = repo / "polyforge-pages-ready.zip"
           if not archive.is_file():
               raise SystemExit("FAIL: original website ZIP is missing")
 
@@ -68,6 +67,8 @@ jobs:
           )
 
           # Extract only once so later edits to the root website are preserved.
+          # Always unpack the newly supplied package; its website replaces the prior root build.
+          (repo / "index.html").unlink(missing_ok=True)
           if (repo / "index.html").exists():
               missing = [p for p in required if not (repo / p).is_file()]
               if missing:
