@@ -1073,3 +1073,14 @@ Use the existing test-run and bug-report templates above. Mark a test PASS only 
 - `GH-001` PASS: confirmed current prep ref and unchanged main head.
 - `GH-002` PASS: original ZIP identity recorded as 46,070 bytes, blob SHA `af765a7083f1fdebc7af5af19cd22d3b01f436c8`; the same blob is present on main and prep. No archive modification or extraction has occurred.
 - ZIP tree inspection is BLOCKED: the connected GitHub file reader rejects binary materialization, and the Library has no copy. Attach the original ZIP before marking extraction, Pages workflow, CI/deployment, or browser checks complete.
+
+
+## Execution update — 19 December 2026
+
+- `GH-001` PASS — working ref remains `prep/day0-2026-12-19`; `main` is still at `9115c2e0459c3a046b7b330949ff4e801fe81987`.
+- `GH-002` PASS — original ZIP unchanged (46,070 bytes; blob SHA `af765a7083f1fdebc7af5af19cd22d3b01f436c8`).
+- `GH-003` PARTIAL — Pages workflow was accepted and ran; archive extraction, local HTML references and Node syntax validation passed. `configure-pages` could not create the Pages site because GitHub returned `Resource not accessible by integration`. Artifact upload/deployment remain blocked until Pages is enabled in repository Settings.
+- `GH-004` BLOCKED — no published URL yet.
+- The original ZIP has no `assets/cartoon_girl.glb`. The missing model-viewer request was removed so the existing CSS fallback remains visible rather than generating a broken asset request. The 3D character preview is not restored.
+- Playwright desktop/mobile smoke tests are defined in the workflow but have not run because deployment has not succeeded. BrowserStack entitlement also remains unverified, so no BrowserStack minutes were consumed.
+- Root static files were committed at `a31ade4f145f17a3d9cf60c8a7010c76ac239ebd`; the source ZIP was not changed.
